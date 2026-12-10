@@ -1,0 +1,8 @@
+{
+  "name": "Toán THPT 2018 - Lý thuyết & Ôn tập",
+  "description": "Ứng dụng tra cứu, biên soạn Lý thuyết, Ví dụ và Bài tập Toán THPT theo chương trình GDPT 2018 với đầu ra HTML5 và chuẩn MathJax.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
