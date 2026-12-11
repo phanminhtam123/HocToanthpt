@@ -12,11 +12,12 @@ export interface LessonEnrichment {
 export type EnrichmentMap = Record<string, LessonEnrichment>;
 
 export function buildMethodsHtml(methods: Array<[string, string]>): string {
+  const blockTagRegex = /^\s*<(p|div|ul|ol|figure|table|h[1-6]|section|article|blockquote)\b/i;
   const items = methods
-    .map(
-      ([heading, body], idx) =>
-        `  <div class="method-item">\n    <h4>Dạng ${idx + 1}. ${heading}</h4>\n    <p>${body}</p>\n  </div>`
-    )
+    .map(([heading, body], idx) => {
+      const formattedBody = blockTagRegex.test(body) ? body : `<p>${body}</p>`;
+      return `  <div class="method-item">\n    <h4>Dạng ${idx + 1}. ${heading}</h4>\n    ${formattedBody}\n  </div>`;
+    })
     .join("\n");
   return `<section class="math-methods">\n${items}\n</section>`;
 }

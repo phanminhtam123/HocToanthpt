@@ -3,7 +3,7 @@ import { GRADE_10 } from "./data/grade10";
 import { GRADE_11 } from "./data/grade11";
 import { GRADE_12 } from "./data/grade12";
 
-export const CURRICULUM_VERSION = 6;
+export const CURRICULUM_VERSION = 7;
 
 export const INITIAL_CURRICULUM: Curriculum = {
   version: CURRICULUM_VERSION,
@@ -105,7 +105,32 @@ export function normalizeCurriculum(raw: any): Curriculum {
     };
   }
 
-  // Upgrade from v4 or v5: full 3-grade TOC already exists; refresh built-in SGK lessons to v6
+  // Upgrade from v6: refresh built-in g11-c5-l16 (detailed factoring & Horner SVG diagram)
+  if (raw.version === 6) {
+    const updatedLesson = defaultLessonMap.get("g11-c5-l16");
+    return {
+      version: CURRICULUM_VERSION,
+      grades: raw.grades.map((g: any) => ({
+        id: String(g.id || `grade-${Date.now()}`),
+        title: String(g.title || "Khối lớp"),
+        chapters: Array.isArray(g.chapters)
+          ? g.chapters.map((c: any) => ({
+              id: String(c.id || `chapter-${Date.now()}`),
+              title: String(c.title || "Chương mới"),
+              lessons: Array.isArray(c.lessons)
+                ? c.lessons.map((l: any) =>
+                    l.id === "g11-c5-l16" && updatedLesson && !l.updatedAt
+                      ? updatedLesson
+                      : normalizeLesson(l, defaultLessonMap.get(l.id))
+                  )
+                : [],
+            }))
+          : [],
+      })),
+    };
+  }
+
+  // Upgrade from v4 or v5: full 3-grade TOC already exists; refresh built-in SGK lessons to latest
   // (methods + 5 examples + 5 exercises) unless user manually edited a lesson (`updatedAt` present),
   // while keeping all custom chapters and custom lessons intact.
   if (raw.version === 4 || raw.version === 5) {

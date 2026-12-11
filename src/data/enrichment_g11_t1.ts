@@ -1087,8 +1087,160 @@ export const ENRICHMENT_G11_T1: EnrichmentMap = {
   "g11-c5-l16": {
     methods: [
       [
-        "Khử dạng vô định \\(\\frac{0}{0}\\) (phân tích nhân tử & nhân lượng liên hợp)",
-        "Với đa thức: phân tích tử và mẫu chứa nhân tử \\((x - x_0)\\) rồi rút gọn. Với căn thức: nhân cả tử và mẫu với biểu thức liên hợp bậc hai \\(\\sqrt{A} \\pm B\\) hoặc bậc ba \\(\\sqrt[3]{A} - B\\) để làm xuất hiện \\((x - x_0)\\).",
+        "Khử dạng vô định \\(\\frac{0}{0}\\) (phân tích nhân tử &amp; nhân lượng liên hợp)",
+        `<p>Khi thay \\(x = x_0\\) vào phân thức \\(\\frac{P(x)}{Q(x)}\\) thấy \\(P(x_0) = 0\\) và \\(Q(x_0) = 0\\), ta phải tách nhân tử chung \\((x - x_0)\\) ở cả tử và mẫu để rút gọn rồi mới thay số. Dưới đây là 4 kĩ thuật chi tiết:</p>
+<div class="sub-method-box">
+  <h5>1. Tách nhân tử đa thức bậc nhất \\(ax + b\\) (\\(a \\neq 0\\))</h5>
+  <p>Khi \\(x_0 = -\\frac{b}{a}\\) là nghiệm, đặt hệ số \\(a\\) làm nhân tử chung (<strong>lưu ý không quên hệ số \\(a\\)</strong>):</p>
+  <div class="formula-box">\\[ ax + b = a\\left(x + \\frac{b}{a}\\right) = a(x - x_0) \\]</div>
+  <ul>
+    <li><strong>Ví dụ a:</strong> \\(2x - 6 = 2(x - 3)\\) (nghiệm \\(x_0 = 3\\)).</li>
+    <li><strong>Ví dụ b:</strong> \\(3x + 2 = 3\\left(x + \\frac{2}{3}\\right)\\) (nghiệm \\(x_0 = -\\frac{2}{3}\\)).</li>
+    <li><strong>Ví dụ c:</strong> \\(4 - 2x = -2(x - 2)\\) (nghiệm \\(x_0 = 2\\)).</li>
+  </ul>
+</div>
+<div class="sub-method-box">
+  <h5>2. Tách nhân tử tam thức bậc hai \\(ax^2 + bx + c\\) bằng Định lí Vi-ét</h5>
+  <p>Nếu tam thức \\(ax^2 + bx + c\\) có hai nghiệm \\(x_1, x_2\\) thì \\(ax^2 + bx + c = a(x - x_1)(x - x_2)\\). Khi đã biết sẵn một nghiệm \\(x_0\\) từ giới hạn \\(x \\to x_0\\), ta nhẩm nhanh nghiệm còn lại bằng <strong>Vi-ét</strong> (\\(x_0 \\cdot x_2 = \\frac{c}{a} \\Rightarrow x_2 = \\frac{c}{a x_0}\\), hoặc \\(x_2 = -\\frac{b}{a} - x_0\\)):</p>
+  <div class="formula-box">\\[ ax^2 + bx + c = a(x - x_0)\\left(x - \\frac{c}{a x_0}\\right) = (x - x_0)\\left(ax - \\frac{c}{x_0}\\right) \\]</div>
+  <ul>
+    <li><strong>Ví dụ a (\\(a = 1\\)):</strong> Tách \\(x^2 - 5x + 6\\) khi \\(x \\to 2\\). Biết \\(x_0 = 2\\), theo Vi-ét \\(x_2 = \\frac{6}{1 \\cdot 2} = 3\\) \\(\\Rightarrow x^2 - 5x + 6 = (x - 2)(x - 3)\\).</li>
+    <li><strong>Ví dụ b (\\(a \\neq 1\\)):</strong> Tách \\(2x^2 - 7x + 6\\) khi \\(x \\to 2\\). Biết \\(x_0 = 2\\), theo Vi-ét \\(x_2 = \\frac{6}{2 \\cdot 2} = \\frac{3}{2}\\) \\(\\Rightarrow 2x^2 - 7x + 6 = 2(x - 2)\\left(x - \\frac{3}{2}\\right) = (x - 2)(2x - 3)\\).</li>
+    <li><strong>Ví dụ c (dùng công thức nhanh):</strong> Tách \\(3x^2 + x - 4\\) khi \\(x \\to 1\\). Áp dụng \\((x - 1)\\left(3x - \\frac{-4}{1}\\right) = (x - 1)(3x + 4)\\).</li>
+  </ul>
+</div>
+<div class="sub-method-box">
+  <h5>3. Tách nhân tử đa thức bậc cao (\\(n \\ge 3\\)) bằng Sơ đồ Hoocne (Horner)</h5>
+  <p>Để chia nhanh đa thức \\(P(x) = a_n x^n + a_{n-1}x^{n-1} + \\dots + a_1 x + a_0\\) cho \\((x - x_0)\\), áp dụng quy tắc vàng: <strong>\"Đầu rơi – Nhân ngang – Cộng chéo\"</strong>. <em>Chú ý đặc biệt:</em> nếu đa thức khuyết bậc nào thì <strong>bắt buộc ghi hệ số \\(0\\)</strong> ở cột tương ứng.</p>
+  <p><strong>Minh họa cụ thể 1:</strong> Tách \\(P(x) = 2x^3 - 5x^2 + x + 2\\) tại nghiệm \\(x_0 = 2\\).</p>
+  <figure class="horner-figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Sơ đồ Hoocne tách đa thức 2x^3 - 5x^2 + x + 2 tại nghiệm x0 = 2">
+      <rect x="8" y="8" width="664" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="26" y="33" font-size="13" font-weight="700" fill="#0f172a">Sơ đồ Hoocne cho P(x) = 2x³ - 5x² + x + 2 tại x₀ = 2 (Đầu rơi – Nhân ngang – Cộng chéo)</text>
+
+      <!-- Header row labels -->
+      <rect x="24" y="48" width="110" height="32" rx="6" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1" />
+      <text x="79" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Nghiệm x₀</text>
+
+      <rect x="148" y="48" width="118" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+      <text x="207" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Hệ số x³</text>
+
+      <rect x="276" y="48" width="118" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+      <text x="335" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Hệ số x²</text>
+
+      <rect x="404" y="48" width="118" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+      <text x="463" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Hệ số x¹</text>
+
+      <rect x="532" y="48" width="122" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+      <text x="593" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Hệ số tự do</text>
+
+      <!-- Row 1: Polynomial coefficients -->
+      <rect x="148" y="88" width="118" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+      <text x="207" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">2</text>
+
+      <rect x="276" y="88" width="118" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+      <text x="335" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">-5</text>
+
+      <rect x="404" y="88" width="118" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+      <text x="463" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">1</text>
+
+      <rect x="532" y="88" width="122" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+      <text x="593" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">2</text>
+
+      <!-- Vertical & horizontal Horner grid divider -->
+      <line x1="140" y1="86" x2="140" y2="212" stroke="#475569" stroke-width="2" />
+      <line x1="24" y1="158" x2="656" y2="158" stroke="#475569" stroke-width="2" />
+
+      <!-- Root cell x0 = 2 -->
+      <rect x="24" y="166" width="110" height="44" rx="8" fill="#7c3aed" />
+      <text x="79" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">x₀ = 2</text>
+
+      <!-- Step 1: Đầu rơi -->
+      <line x1="207" y1="128" x2="207" y2="157" stroke="#059669" stroke-width="2.2" />
+      <polygon points="207,165 202,156 212,156" fill="#059669" />
+      <text x="155" y="148" font-size="11" font-weight="700" fill="#059669">Đầu rơi</text>
+
+      <!-- Step 2, 3, 4: Nhân ngang - Cộng chéo arrows -->
+      <path d="M 235 170 C 266 146, 286 142, 308 131" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" />
+      <polygon points="315,128 305,127 309,136" fill="#7c3aed" />
+      <line x1="335" y1="128" x2="335" y2="157" stroke="#2563eb" stroke-width="2" />
+      <polygon points="335,165 330,156 340,156" fill="#2563eb" />
+      <text x="292" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">2·2+(-5)</text>
+
+      <path d="M 365 170 C 394 146, 414 142, 436 131" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" />
+      <polygon points="443,128 433,127 437,136" fill="#7c3aed" />
+      <line x1="463" y1="128" x2="463" y2="157" stroke="#2563eb" stroke-width="2" />
+      <polygon points="463,165 458,156 468,156" fill="#2563eb" />
+      <text x="420" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">2·(-1)+1</text>
+
+      <path d="M 493 170 C 522 146, 542 142, 564 131" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" />
+      <polygon points="571,128 561,127 565,136" fill="#7c3aed" />
+      <line x1="593" y1="128" x2="593" y2="157" stroke="#2563eb" stroke-width="2" />
+      <polygon points="593,165 588,156 598,156" fill="#2563eb" />
+      <text x="548" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">2·(-1)+2</text>
+
+      <!-- Row 2: Quotient coefficients & remainder -->
+      <rect x="148" y="166" width="118" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+      <text x="207" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">2</text>
+      <text x="207" y="205" text-anchor="middle" font-size="10.5" fill="#047857">hệ số x²</text>
+
+      <rect x="276" y="166" width="118" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+      <text x="335" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">-1</text>
+      <text x="335" y="205" text-anchor="middle" font-size="10.5" fill="#1d4ed8">hệ số x¹</text>
+
+      <rect x="404" y="166" width="118" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+      <text x="463" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">-1</text>
+      <text x="463" y="205" text-anchor="middle" font-size="10.5" fill="#1d4ed8">hệ số tự do</text>
+
+      <rect x="532" y="166" width="122" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" />
+      <text x="593" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">0</text>
+      <text x="593" y="205" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b45309">Số dư r = 0 ✓</text>
+
+      <text x="340" y="231" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">⇒ Kết quả: 2x³ - 5x² + x + 2 = (x - 2)(2x² - x - 1) = (x - 2)(x - 1)(2x + 1)</text>
+    </svg>
+    <figcaption>Hình minh họa Sơ đồ Hoocne tách nhân tử đa thức bậc ba tại nghiệm \\(x_0 = 2\\) (dư cuối bằng \\(0\\) chứng tỏ tách chính xác).</figcaption>
+  </figure>
+  <p><strong>Kết quả tách cụ thể 1:</strong> \\(2x^3 - 5x^2 + x + 2 = (x - 2)(2x^2 - x - 1) = (x - 2)(x - 1)(2x + 1)\\).</p>
+  <p><strong>Minh họa cụ thể 2 (đa thức khuyết bậc \\(x^2\\)):</strong> Tách \\(Q(x) = x^3 - 7x + 6 = 1\\cdot x^3 + 0\\cdot x^2 - 7x + 6\\) tại \\(x_0 = 2\\):</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Nghiệm \\(x_0\\)</th>
+        <th>\\(x^3\\)</th>
+        <th>\\(x^2\\) (khuyết \\(\\to 0\\))</th>
+        <th>\\(x^1\\)</th>
+        <th>Tự do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hệ số \\(Q(x)\\)</td>
+        <td>\\(1\\)</td>
+        <td>\\(0\\)</td>
+        <td>\\(-7\\)</td>
+        <td>\\(6\\)</td>
+      </tr>
+      <tr>
+        <td><strong>\\(x_0 = 2\\)</strong></td>
+        <td><strong>\\(1\\)</strong> (hạ)</td>
+        <td>\\(2\\cdot 1 + 0 = \\mathbf{2}\\)</td>
+        <td>\\(2\\cdot 2 + (-7) = \\mathbf{-3}\\)</td>
+        <td>\\(2\\cdot(-3) + 6 = \\mathbf{0}\\)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Kết quả tách cụ thể 2:</strong> \\(x^3 - 7x + 6 = (x - 2)(x^2 + 2x - 3) = (x - 2)(x - 1)(x + 3)\\).</p>
+  <p><strong>Áp dụng ngay tính giới hạn:</strong></p>
+  <div class="formula-box">\\[ \\lim_{x \\to 2} \\frac{2x^3 - 5x^2 + x + 2}{x^3 - 7x + 6} = \\lim_{x \\to 2} \\frac{(x - 2)(2x^2 - x - 1)}{(x - 2)(x^2 + 2x - 3)} = \\lim_{x \\to 2} \\frac{2x^2 - x - 1}{x^2 + 2x - 3} = \\frac{8 - 2 - 1}{4 + 4 - 3} = \\frac{5}{5} = 1 \\]</div>
+</div>
+<div class="sub-method-box">
+  <h5>4. Khử dạng \\(\\frac{0}{0}\\) chứa căn thức bằng nhân lượng liên hợp</h5>
+  <ul>
+    <li><strong>Căn bậc hai:</strong> Nhân tử và mẫu với \\(\\sqrt{A} + B\\) (hoặc \\(\\sqrt{A} - B\\)) để dùng \\((\\sqrt{A} - B)(\\sqrt{A} + B) = A - B^2\\).</li>
+    <li><strong>Căn bậc ba:</strong> Nhân tử và mẫu với \\(\\sqrt[3]{A^2} + B\\sqrt[3]{A} + B^2\\) để dùng \\((\\sqrt[3]{A} - B)(\\sqrt[3]{A^2} + B\\sqrt[3]{A} + B^2) = A - B^3\\).</li>
+    <li><strong>Mẹo tách hằng số (khi có nhiều căn khác bậc):</strong> Thêm bớt giá trị tại \\(x_0\\), ví dụ \\(\\sqrt{A} + \\sqrt[3]{B} - (a + b) = (\\sqrt{A} - a) + (\\sqrt[3]{B} - b)\\) rồi liên hợp từng nhóm.</li>
+  </ul>
+</div>`,
       ],
       [
         "Khử dạng vô định \\(\\frac{\\infty}{\\infty}\\)",

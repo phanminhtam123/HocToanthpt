@@ -47,18 +47,75 @@ const ALLOWED_TAGS = [
   "sup",
   "div",
   "span",
+  "svg",
+  "g",
+  "rect",
+  "line",
+  "path",
+  "circle",
+  "polygon",
+  "text",
+  "tspan",
 ];
 
-const ALLOWED_ATTR = ["class", "open", "colspan", "rowspan", "scope", "start", "type"];
+const ALLOWED_ATTR = [
+  "class",
+  "open",
+  "colspan",
+  "rowspan",
+  "scope",
+  "start",
+  "type",
+  "viewBox",
+  "width",
+  "height",
+  "x",
+  "y",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "ry",
+  "d",
+  "points",
+  "fill",
+  "stroke",
+  "stroke-width",
+  "stroke-dasharray",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "text-anchor",
+  "dominant-baseline",
+  "font-size",
+  "font-weight",
+  "font-family",
+  "role",
+  "aria-label",
+];
 
 /**
- * Sanitizes HTML5 content so only safe semantic markup is rendered or exported.
+ * Sanitizes HTML5 content so only safe semantic markup and static vector math diagrams are rendered or exported.
  */
 export function sanitizeMathHtml(rawHtml: string): string {
   return DOMPurify.sanitize(rawHtml || "", {
     ALLOWED_TAGS,
     ALLOWED_ATTR,
-    FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form", "input"],
+    FORBID_TAGS: [
+      "script",
+      "style",
+      "iframe",
+      "object",
+      "embed",
+      "form",
+      "input",
+      "foreignObject",
+      "animate",
+      "set",
+    ],
     FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "style"],
   });
 }
@@ -166,6 +223,40 @@ const STANDALONE_HTML5_STYLES = `
       border-radius: 12px;
       padding: 14px 18px;
       margin: 12px 0;
+    }
+    .sub-method-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 10px 0;
+    }
+    .sub-method-box h5 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #4c1d95;
+      margin: 0 0 6px;
+    }
+    .horner-figure {
+      margin: 12px 0;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .horner-figure svg {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .horner-figure figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
     }
     .example-item, .exercise-item {
       border: 1px solid var(--border);
